@@ -2,6 +2,13 @@
 // build-time SEO (structured data on /work). Add new projects here; never remove one.
 export const projects = [
   {
+    title: "Onyx Gym Rajkot – Fitness Website",
+    path: "/thumb7.webp",
+    link: "https://onyx-gym-sigma.vercel.app/",
+    description:
+      "Bold dark-themed website for a Rajkot gym, with a high-impact hero, weight training and Zumba programs, a gallery and a join-now call to action.",
+  },
+  {
     title: "Jigar Matka House – Pottery Shop",
     path: "/thumb6.webp",
     link: "https://jigar-pot-shop.vercel.app/",
