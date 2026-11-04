@@ -35,8 +35,10 @@ const WheelCard = ({ project, index, position, isActive, onSelect }) => {
 
   // Mouse/touch shortcut only: the details panel holds the keyboard and
   // screen-reader controls, so the card itself stays out of the a11y tree.
-  const handleClick = () =>
-    isActive && hasLink ? window.open(project.link, "_blank", "noopener,noreferrer") : onSelect(index);
+  const handleClick = () => {
+    onSelect(index);
+    if (hasLink) window.open(project.link, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <m.div
