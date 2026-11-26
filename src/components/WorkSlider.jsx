@@ -35,17 +35,17 @@ const WheelCard = ({ project, index, position, isActive, onSelect }) => {
 
   // Mouse/touch shortcut only: the details panel holds the keyboard and
   // screen-reader controls, so the card itself stays out of the a11y tree.
-  const handleClick = () => {
-    onSelect(index);
-    if (hasLink) window.open(project.link, "_blank", "noopener,noreferrer");
-  };
+  // A real <a> (not window.open) so pop-up blockers never stop it.
+  const Card = hasLink ? m.a : m.div;
 
   return (
-    <m.div
+    <Card
       aria-hidden
-      onClick={handleClick}
+      tabIndex={-1}
+      {...(hasLink && { href: project.link, target: "_blank", rel: "noopener noreferrer" })}
+      onClick={() => onSelect(index)}
       style={{ x, y, rotate, rotateX, rotateY: -8, scale, opacity, zIndex, pointerEvents, transformPerspective: 1600 }}
-      className="col-start-1 row-start-1 w-[min(84vw,28rem)] sm:w-[min(74vw,36rem)] xl:w-[min(46vw,48rem,85svh)] cursor-pointer will-change-transform"
+      className="block col-start-1 row-start-1 w-[min(84vw,28rem)] sm:w-[min(74vw,36rem)] xl:w-[min(46vw,48rem,85svh)] cursor-pointer will-change-transform"
     >
       <div
         className={`relative overflow-hidden rounded-2xl bg-primary transition-shadow duration-500 ${
@@ -68,7 +68,7 @@ const WheelCard = ({ project, index, position, isActive, onSelect }) => {
         </div>
         <m.div style={{ opacity: shade }} className="absolute inset-0 bg-primary pointer-events-none" />
       </div>
-    </m.div>
+    </Card>
   );
 };
 
