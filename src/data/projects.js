@@ -2,6 +2,13 @@
 // build-time SEO (structured data on /work). Add new projects here; never remove one.
 export const projects = [
   {
+    title: "Espresso Events – Luxury Wedding Planner",
+    path: "/thumb8.webp",
+    link: "https://espresso-events-lemon.vercel.app/",
+    description:
+      "Cinematic Next.js website for a Rajkot wedding and event planner, with a video hero, GSAP scroll animations, a 3D gold ornament, a filterable portfolio and an inquiry form.",
+  },
+  {
     title: "Onyx Gym Rajkot – Fitness Website",
     path: "/thumb7.webp",
     link: "https://onyx-gym-sigma.vercel.app/",
